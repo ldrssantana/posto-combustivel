@@ -19,13 +19,13 @@ public class TiposDeCombustivelService {
         tipoDeCombustivelRepository.save(tiposDeCombustivel);
     }
 
-    private TiposDeCombustivel buscarTiposDeCombustivelPorId(Integer id) {
+    public TiposDeCombustivel buscarTiposDeCombustivelPorId(Integer id) {
        return  tipoDeCombustivelRepository.findById(id).orElseThrow( () ->
                 new NullPointerException("Tipo de combustivel não encontrada pelo id" + id));
     }
 
 
-    private List<TiposDeCombustivel> buscarTipoCombustivel() {
+    public List<TiposDeCombustivel> buscarTipoCombustivel() {
         return tipoDeCombustivelRepository.findAll();
     }
 
@@ -34,7 +34,7 @@ public class TiposDeCombustivelService {
         tipoDeCombustivelRepository.deleteById(id);
     }
 
-    private void alterarTipoCombustivel( Integer id, TiposDeCombustivel tiposDeCombustivel) {
+    public void alterarTipoCombustivel( Integer id, TiposDeCombustivel tiposDeCombustivel) {
         TiposDeCombustivel tiposDeCombustivel1 = buscarTiposDeCombustivelPorId(id);
         tiposDeCombustivel.setId(tiposDeCombustivel1.getId());
         tipoDeCombustivelRepository.save(tiposDeCombustivel);
